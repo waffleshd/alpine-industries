@@ -1,0 +1,161 @@
+-- Alpine Industries : custom CLI
+local cfg      = require("alpine.config")
+local ui       = require("alpine.ui")
+local programs = require("alpine.programs")
+local completion = require("cc.completion")
+local C = cfg.colors
+
+local cli = {}
+
+local function findProgram(name)
+    for _, p in ipairs(programs) do
+        if p.name == name then return p end
+    end
+end
+
+local function programNames()
+    local t = {}
+    for _, p in ipairs(programs) do t[#t + 1] = p.name end
+    return t
+end
+
+local function isInstalled(p) return fs.exists(p.path) end
+
+----------------------------------------------------------------
+-- Commands: each handler receives a list of args.
+-- Return "exit" to leave the CLI.
+----------------------------------------------------------------
+local commands = {}
+local order = {} -- keeps `help` output ordered
+
+local function add(name, help, fn)
+    commands[name] = { help = help, fn = fn }
+    order[#order + 1] = name
+end
+
+add("help", "Show this list of commands", function()
+    ui.print(C.accent, "Available commands:")
+    for _, name in ipairs(order) do
+        ui.write(C.warn, string.format("  %-10s", name))
+        ui.print(C.fg, commands[name].help)
+    end
+end)
+
+add("programs", "List all Alpine programs", function()
+    ui.print(C.accent, "Alpine programs:")
+    for _, p in ipairs(programs) do
+        ui.write(C.warn, string.format("  %-10s", p.name))
+        if isInstalled(p) then ui.write(C.good, "[installed] ") else ui.write(C.dim, "[not installed] ") end
+        print()
+        ui.print(C.dim, "             " .. p.description)
+    end
+end)
+
+add("install", "install <program> - download a program", function(args)
+    local p = findProgram(args[1] or "")
+    if not p then return ui.print(C.bad, "Usage: install <program>   (see `programs`)") end
+    if not http then return ui.print(C.bad, "HTTP is disabled on this server.") end
+
+    ui.print(C.fg, "Downloading " .. p.name .. "...")
+    local res, err = http.get(p.url)
+    if not res then return ui.print(C.bad, "Download failed: " .. tostring(err)) end
+    local body = res.readAll()
+    res.close()
+
+    fs.makeDir(fs.getDir(p.path))
+    local f = fs.open(p.path, "w")
+    f.write(body)
+    f.close()
+    ui.print(C.good, "Installed " .. p.name .. ". Type `run " .. p.name .. "` to start it.")
+end)
+
+add("update", "update <program> - re-download a program", function(args)
+    commands.install.fn(args)
+end)
+
+add("remove", "remove <program> - delete a program", function(args)
+    local p = findProgram(args[1] or "")
+    if not p then return ui.print(C.bad, "Usage: remove <program>") end
+    if not isInstalled(p) then return ui.print(C.warn, p.name .. " isn't installed.") end
+    fs.delete(p.path)
+    ui.print(C.good, "Removed " .. p.name .. ".")
+end)
+
+add("run", "run <program> [args] - launch a program", function(args)
+    local p = findProgram(args[1] or "")
+    if not p then return ui.print(C.bad, "Usage: run <program>   (see `programs`)") end
+    if not isInstalled(p) then
+        return ui.print(C.warn, p.name .. " isn't installed. Try: install " .. p.name)
+    end
+    local ok = shell.run(p.path, table.unpack(args, 2))
+    if not ok then ui.print(C.bad, p.name .. " exited with an error.") end
+end)
+
+add("about", "About Alpine Industries", function()
+    ui.print(C.accent, cfg.company .. "  v" .. cfg.version)
+    ui.print(C.fg, cfg.tagline)
+end)
+
+add("clear", "Clear the screen", function()
+    ui.reset()
+    cli.banner()
+end)
+
+add("reboot", "Reboot this computer", function() os.reboot() end)
+add("shutdown", "Shut down this computer", function() os.shutdown() end)
+add("exit", "Leave the Alpine CLI (back to CraftOS shell)", function() return "exit" end)
+
+----------------------------------------------------------------
+-- Tab completion
+----------------------------------------------------------------
+local function complete(line)
+    local cmd, rest = line:match("^(%S+)%s+(.*)$")
+    if not cmd then
+        return completion.choice(line, order, false)
+    end
+    if cmd == "run" or cmd == "install" or cmd == "update" or cmd == "remove" then
+        if not rest:find("%s") then
+            return completion.choice(rest, programNames(), false)
+        end
+    end
+end
+
+function cli.banner()
+    ui.print(C.accent, cfg.company .. "  v" .. cfg.version)
+    ui.print(C.dim, "Type `help` for commands. Press TAB to autocomplete.")
+    print()
+end
+
+function cli.run()
+    ui.reset()
+    cli.banner()
+    local history = {}
+
+    while true do
+        ui.write(C.accent, cfg.prompt)
+        term.setTextColor(C.fg)
+        local line = read(nil, history, complete)
+        line = line and line:match("^%s*(.-)%s*$") or ""
+
+        if line ~= "" then
+            history[#history + 1] = line
+            local args = {}
+            for token in line:gmatch("%S+") do args[#args + 1] = token end
+            local name = table.remove(args, 1)
+            local cmd = commands[name:lower()]
+
+            if cmd then
+                if cmd.fn(args) == "exit" then break end
+            else
+                ui.print(C.bad, "Unknown command: " .. name .. "  (try `help`)")
+            end
+        end
+    end
+
+    term.setBackgroundColor(colors.black)
+    term.setTextColor(colors.white)
+    term.clear()
+    term.setCursorPos(1, 1)
+end
+
+return cli
