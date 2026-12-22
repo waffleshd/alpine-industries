@@ -54,14 +54,14 @@ local xb = 0
 local yb = 0
 local zb = 0
 
-local ship = require("ship")
+local ship = require("alpine.programs.ship")
 
 local function rad(d)   
     return d * math.pi / 180
 end
 
 -- Open calibration data file
-local file = fs.open("calibration_data","r")
+local file = fs.open("alpine/calibration_data","r")
 if not file then
     print("Error: couldnt read calibration data")
 end
