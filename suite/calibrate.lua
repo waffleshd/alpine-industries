@@ -22,7 +22,7 @@ local function get_sensor()
     end
 end
 
-ship = require("alpine.programs.ship")
+ship = require("ship")
 
 local function adj_height(h)
     print("Setting height to " .. h)
