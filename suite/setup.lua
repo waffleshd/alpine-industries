@@ -1,8 +1,16 @@
+-- https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/setup.lua
+
 print("Setting up directories...")
 shell.run("mkdir","alpine")
 print("Created /alpine/")
 shell.run("mkdir","alpine/programs")
 print("Created /alpine/programs/")
+shell.run("mkdir","/alpine/data")
+print("Created /alpine/data/")
+
+local f = fs.open("master","w")
+f.write(arg[1])
+f.close()
 
 local function install(url,path)
     print("Grabbing url: " .. url)
