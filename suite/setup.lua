@@ -8,7 +8,7 @@ print("Created /alpine/programs/")
 shell.run("mkdir","/alpine/data")
 print("Created /alpine/data/")
 
-local f = fs.open("master","w")
+local f = fs.open("/alpine/data/master","w")
 f.write(arg[1])
 f.close()
 
