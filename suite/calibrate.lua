@@ -2,17 +2,17 @@ nav = peripheral.find("navigation_table")
 if not nav then
     print("Error: nav table not found")
 end
- 
+
 bridge = peripheral.find("redstone_link_bridge")
 if not bridge then
     print("Error: redstone link bridge not found")
 end
- 
+
 modem = peripheral.find("modem")
 if not modem then
     print("Error: modem not found")
 end
- 
+
 local function get_sensor()
     speed = peripheral.find("velocity_sensor")
     if not speed then
@@ -21,20 +21,20 @@ local function get_sensor()
         return speed
     end
 end
- 
+
 ship = require("ship")
- 
+
 local function adj_height(h)
     print("Setting height to " .. h)
     ship.height(h)
 end
- 
+
 ship.throttle(0)
- 
+
 local data = {
     calibrated = false
 }
- 
+
 print("========== Calibration Beginning ===========")
 print("VERTICAL CALIBRATION")
 print("Please ensure that the velocity sensor is facing towards the top of the ship. Confirm (y/n): ")
@@ -79,11 +79,11 @@ if g == "y" then
     print("Average velocity: " .. tspeed / 10)
     data["speed"] = tspeed / 10
 end
- 
+
 print(" =========== Calibration done =========== ")
 data["calibrated"] = true
 ship.throttle(0)
- 
+
 local file = fs.open("calibration_data","w")
 if not file then return false end
 file.write(textutils.serialise(data))
