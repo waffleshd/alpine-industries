@@ -1,0 +1,28 @@
+-- Alpine Industries : program registry
+-- Add an entry per program you offer. The CLI reads this for
+-- `programs`, `install`, `run`, and tab-completion.
+--
+--   name        : what users type
+--   description : one-liner shown in `programs`
+--   path        : where the program lives on the computer
+--   url         : raw download URL (GitHub raw, pastebin raw, etc.)
+return {
+    {
+        name        = "ship",
+        description = "Airship controller",
+        path        = "/alpine/programs/ship.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/ship.lua",
+    },
+    {
+        name        = "navigate",
+        description = "Navigation script",
+        path        = "/alpine/programs/navigate.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/navigation.lua",
+    },
+    {
+        name        = "calibrate",
+        description = "Ship calibration",
+        path        = "/alpine/programs/calibrate.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/calibrate.lua",
+    },
+}
