@@ -91,6 +91,20 @@ add("run", "run <program> [args] - launch a program", function(args)
     if not ok then ui.print(C.bad, p.name .. " exited with an error.") end
 end)
 
+add("master", "Open the master computer manager", function()
+    local file = fs.open("/alpine/data/master", "r")
+    if not file then return ui.print(C.bad, "Master ID is not configured.") end
+    local masterID = tonumber(file.readAll())
+    file.close()
+    if masterID ~= os.getComputerID() then
+        return ui.print(C.bad, "The master manager is only available on the master computer.")
+    end
+    if not fs.exists("/alpine/master.lua") then
+        return ui.print(C.bad, "Master manager is not installed. Run setup on this computer.")
+    end
+    shell.run("/alpine/master.lua")
+end)
+
 add("about", "About Alpine Industries", function()
     ui.print(C.accent, cfg.company .. "  v" .. cfg.version)
     ui.print(C.fg, cfg.tagline)
