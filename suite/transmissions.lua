@@ -5,7 +5,10 @@ if not masterID then error("couldnt find master id") end
 peripheral.find("modem",rednet.open)
 local id = os.getComputerID()
 while true do
-    sleep(3)
-    rednet.send(masterID,id)
-    print("Sent ping to master computer with id " .. id)
+    rednet.send(masterID,id,"ping")
+    local id,msg = rednet.receive("cmd",5)
+    if msg then
+        print("Received command from master: " .. msg)
+        sleep(4)
+    end
 end
