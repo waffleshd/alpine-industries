@@ -3,7 +3,7 @@ if not masterFile then error("couldn't find master id") end
 local masterID = tonumber(masterFile.readAll())
 masterFile.close()
 
-local ship = require("alpine.programs.ship")
+local ship = require("programs.ship")
 if not masterID then error("couldn't find master id") end
 
 peripheral.find("modem", rednet.open)
