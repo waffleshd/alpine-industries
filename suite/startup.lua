@@ -7,6 +7,9 @@ local ui  = require("alpine.ui")
 local cli = require("alpine.cli")
 local C   = cfg.colors
 
+local id = multishell.launch({},"/rom/programs/shell.lua","transmissions.lua")
+multishell.setTitle(id,"Network")
+
 local function draw()
     ui.reset()
     local _, h = term.getSize()
