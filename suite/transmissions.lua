@@ -16,6 +16,13 @@ local function loc()
     return ship.location()
 end
 
+local function addProgram(program)
+    local p = fs.open("alpine/data/prgrms.txt","a")
+    local p = textutils.unserialise(p)
+    program = textutils.unserialise(program)
+    p.insert(program)
+end
+
 while true do
     rednet.send(masterID,id,"ping")
     local id,msg = rednet.receive("cmd",5)
