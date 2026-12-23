@@ -34,6 +34,9 @@ while true do
             rednet.send(masterID,sloc,"rtn")
         elseif command["cmd"] == "Ping" then
             rednet.send(masterID,"Ping","rtn")
+        elseif command["cmd"] == "Add Program" then
+            addProgram(command["arg"])
+            rednet.send(masterID,"Added program","rtn")
         end
         sleep(4)
     end
