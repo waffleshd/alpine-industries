@@ -35,4 +35,5 @@ install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/head
 install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/config.lua","alpine/config.lua")
 install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/cli.lua","alpine/cli.lua")
 install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/transmissions.lua","alpine/transmissions.lua")
+install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/ship.lua","alpine/programs/ship.lua")
 shell.run("reboot")
