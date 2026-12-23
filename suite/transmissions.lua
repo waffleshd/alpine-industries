@@ -6,6 +6,6 @@ if not modem then print("Error: couldn't find modem") end
 
 while true do
     sleep(1)
-    send(masterID,shell.run("id"))
-    print(shell.run("id"))
+    rednet.send(masterID,os.getComputerID())
+    print("Sent ping to master computer with id " .. os.getComputerID)
 end
