@@ -1,9 +1,8 @@
 local f = fs.open("alpine/data/master","r")
-local masterID = f.readAll()
+local masterID = tonumber(f.readAll())
+if not masterID then error("couldnt find master id") end
 
-local modem = peripheral.find("modem",rednet.open)
-if not modem then print("Error: couldn't find modem") end
-
+peripheral.find("modem",rednet.open)
 while true do
     sleep(1)
     rednet.send(masterID,os.getComputerID())
