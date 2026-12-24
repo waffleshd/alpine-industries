@@ -20,8 +20,11 @@ while safe do
     end
     local content = f.readAll()
     f.close()
+    
+    mon.clear()
     mon.setCursorPos(1,1)
-    mon.write(content)
+    term.redirect(mon)
+    print(content)
 
     ::continue::
 end
