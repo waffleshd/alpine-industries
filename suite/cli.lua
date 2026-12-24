@@ -142,9 +142,7 @@ add("edit","edit <filename> - Edit a file on your computer",function(args)
     if #args ~= 1 then return ui.print(C.bad,"Usage: edit <filename>") end
     if not fs.exists("/alpine/files/" .. args[1]) then return ui.print(C.bad,"File doesn't exist") end
 
-    local id = multishell.launch({},"/rom/programs/edit.lua","/alpine/files/" .. args[1])
-    multishell.setTitle(id,args[1])
-    multishell.setFocus(id)
+    shell.run("edit","alpine/files/" .. args[1])
 end)
 
 add("add","add <filename> - Create new file on your computer",function(args)
@@ -152,11 +150,10 @@ add("add","add <filename> - Create new file on your computer",function(args)
     if args[1]:find("[/\\]") or args[1] == "." or args[1] == ".." then
         return ui.print(C.bad, "Use a filename without a directory path.")
     end
-    local path = "/alpine/files/" .. args[1]
+    local path = "/alpine/files/" .. args[1] .. ".txt"
     if fs.exists(path) then return ui.print(C.bad, "File already exists.") end
     local f = fs.open(path, "w")
     if not f then return ui.print(C.bad, "Could not create file.") end
-    f.write("-- Press CTRL to open menu --")
     f.close()
     ui.print(C.good,"Created file " .. args[1])
 end)
