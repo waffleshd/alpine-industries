@@ -8,7 +8,7 @@ local default_programs = {
         name        = "ship",
         description = "Airship controller",
         path        = "/alpine/programs/ship.lua",
-        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/ship.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/ship.lua",
     }
 }
 
@@ -19,6 +19,8 @@ shell.run("mkdir","alpine/programs")
 print("Created /alpine/programs/")
 shell.run("mkdir","/alpine/data")
 print("Created /alpine/data/")
+shell.run("mkdor","/alpine/files")
+print("Created /alpine/files/")
 
 local f = fs.open("/alpine/data/master","w")
 f.write(tostring(masterID))

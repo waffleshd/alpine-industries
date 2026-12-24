@@ -2,7 +2,7 @@
 return {
     company = "ALPINE INDUSTRIES",
     tagline = "Airships & Automation",
-    version = "1.0.0",
+    version = "1.1.0",
     prompt  = "alpine> ",
 
     -- Mountain logo, drawn centered on the splash screen

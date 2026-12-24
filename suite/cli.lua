@@ -109,6 +109,37 @@ add("chat","chat <chatroom> <username> - Join a chatroom", function(args)
     if #args ~= 2 then return ui.print(C.bad, "Usage: chat <room name> <username>") end
     local id = multishell.launch({},"/rom/programs/rednet/chat.lua","join",args[1],args[2])
     multishell.setTitle(id,args[1])
+    multishell.setFocus(id)
+end)
+
+add("files","Lists files on this computer",function()
+    local files = fs.list("/alpine/files")
+    for _,name in ipairs(files) do
+        ui.print(C.accent,"- " .. name)
+    end
+end)
+
+add("edit","edit <filename> - Edit a file on your computer",function(args)
+    if #args ~= 1 then return ui.print(C.bad,"Usage: edit <filename>") end
+    if not fs.exists("/alpine/files/" .. args[1]) then return ui.print(C.bad,"File doesn't exist") end
+
+    local id = multishell.launch({},"/rom/programs/edit.lua","/alpine/files/" .. args[1])
+    multishell.setTitle(id,args[1])
+    multishell.setFocus(id)
+end)
+
+add("add","add <filename> - Create new file on your computer",function(args)
+    if #args ~= 1 then return ui.print(C.bad,"Usage: add <filename>") end
+    local f = fs.open("/alpine/files/" .. args[1])
+    f.write("-- Press CTRL to open menu --")
+    f.close()
+    ui.print(C.good,"Created file " .. args[1])
+end)
+
+add("rm","rm <filename> - Delete a file from your computer",function(args)
+    if #args ~= 1 then return ui.print(C.bad,"Usage: rm <filename>") end
+    shell.run("rm","alpine/files/" .. args[1])
+    ui.print(C.good,"Deleted file " .. args[1])
 end)
 
 add("about", "About Alpine Industries", function()

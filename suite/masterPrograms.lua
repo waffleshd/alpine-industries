@@ -11,18 +11,18 @@ return {
         name        = "ship",
         description = "Airship controller",
         path        = "/alpine/programs/ship.lua",
-        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/ship.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/ship.lua",
     },
     {
         name        = "navigate",
         description = "Navigation script",
         path        = "/alpine/programs/navigate.lua",
-        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/navigation.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/navigation.lua",
     },
     {
         name        = "calibrate",
         description = "Ship calibration",
         path        = "/alpine/programs/calibrate.lua",
-        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/calibrate.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/calibrate.lua",
     },
 }
