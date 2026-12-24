@@ -150,7 +150,7 @@ add("add","add <filename> - Create new file on your computer",function(args)
     if args[1]:find("[/\\]") or args[1] == "." or args[1] == ".." then
         return ui.print(C.bad, "Use a filename without a directory path.")
     end
-    local path = "/alpine/files/" .. args[1] .. ".txt"
+    local path = "/alpine/files/" .. args[1]
     if fs.exists(path) then return ui.print(C.bad, "File already exists.") end
     local f = fs.open(path, "w")
     if not f then return ui.print(C.bad, "Could not create file.") end

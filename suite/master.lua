@@ -134,6 +134,25 @@ local function findProgram(name)
     end
 end
 
+local function updatePrograms()
+    local res, err = http.get("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/masterPrograms.lua","alpine/masterPrograms.lua")
+    if not res then
+        print("Update failed: " .. tostring(err))
+        return false
+    end
+    local body = res.readAll()
+    res.close()
+
+    local f = fs.open("alpine/masterPrograms.lua","w")
+    if not f then
+        print("Error creating file")
+        return false
+    end
+    f.write(body)
+    f.close()
+    print("Updated programs list. You may need to reboot the computer to view the updated list")
+end
+
 local function parseComputerID(value)
     local computerID = tonumber(value)
     if not computerID or computerID < 0 or computerID % 1 ~= 0 then
@@ -146,6 +165,7 @@ local function printHelp()
     print("Master computer manager")
     print("  computers                 List computers with recent heartbeats")
     print("  programs                  List programs available to add")
+    print("  pupdate                   Update list of programs")
     print("  info <id>                 Get a computer's ID, location, and programs")
     print("  list <id>                 List programs on a computer")
     print("  add <id> <program>        Add a catalog program to a computer")
@@ -177,6 +197,8 @@ local function runCLI()
         elseif command == "programs" then
             print("Programs available from the master catalog:")
             printProgramList(programs)
+        elseif command == "pupdate" then
+            updatePrograms()
         elseif command == "info" or command == "list" or command == "add"
             or command == "remove" or command == "ping" or command == "location"
             or command == "send" then
