@@ -5,7 +5,6 @@ masterFile.close()
 if masterID ~= os.getComputerID() then
     error("this computer is not configured as the master")
 end
-local setup = require("setup")
 local programs = dofile("/alpine/masterPrograms.lua")
 if type(programs) ~= "table" then error("master program catalog is invalid") end
 
@@ -134,8 +133,25 @@ local function findProgram(name)
     end
 end
 
-local function updatePrograms()
-    setup.install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/masterPrograms.lua","alpine/masterPrograms.lua")
+local function updatePrograms(url,path)
+    print("Grabbing url: " .. url)
+    local res, err = http.get(url)
+    if not res then
+        print("Download failed: " .. tostring(err))
+        return false
+    end
+    local body = res.readAll()
+    res.close()
+
+    local f = fs.open(path,"w")
+    if not f then
+        print("Error creating file")
+        return false
+    end
+    f.write(body)
+    f.close()
+    print("Installed program to " .. path)
+    return true
 end
 
 local function parseComputerID(value)
@@ -183,7 +199,7 @@ local function runCLI()
             print("Programs available from the master catalog:")
             printProgramList(programs)
         elseif command == "pupdate" then
-            updatePrograms()
+            updatePrograms("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/masterPrograms.lua","alpine/masterPrograms.lua")
         elseif command == "info" or command == "list" or command == "add"
             or command == "remove" or command == "ping" or command == "location"
             or command == "send" then
