@@ -1,9 +1,9 @@
 local DEBUG = false
 
-if #arg == 3 then
+if #args == 3 then
     DEBUG = false
 else
-    if arg[4] == "true" then
+    if args[4] == "true" then
         DEBUG = true
     end
 end
@@ -29,11 +29,11 @@ end
 
 -- Target coordinates
 local target = {
-    x = arg[1], 
-    y = arg[2],
-    z = arg[3]
+    x = args[1], 
+    y = args[2],
+    z = args[3]
 }
-print(arg[0],arg[1],arg[2],arg[3])
+print(args[0],args[1],args[2],args[3])
 
 -- 15 is highest, 0 is lowest
 local throttle = 0
