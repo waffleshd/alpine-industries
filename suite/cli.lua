@@ -105,6 +105,11 @@ add("master", "Open the master computer manager", function()
     shell.run("/alpine/master.lua")
 end)
 
+add("chat","chat <chatroom> <username> - Join a chatroom", function(args)
+    local id = multishell.launch({},"/rom/programs/fun/advanced/chat.lua","join",args[1],args[2])
+    multishell.setTitle(id,"Network")
+end)
+
 add("about", "About Alpine Industries", function()
     ui.print(C.accent, cfg.company .. "  v" .. cfg.version)
     ui.print(C.fg, cfg.tagline)
