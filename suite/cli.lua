@@ -34,21 +34,35 @@ local function add(name, help, fn)
 end
 
 add("help", "Show this list of commands", function()
-    ui.print(C.accent, "Available commands:")
+    local lines = {
+        { { text = "Available commands:", color = C.accent } },
+    }
     for _, name in ipairs(order) do
-        ui.write(C.warn, string.format("  %-10s", name))
-        ui.print(C.fg, commands[name].help)
+        lines[#lines + 1] = {
+            { text = string.format("  %-10s", name), color = C.warn },
+            { text = commands[name].help, color = C.fg },
+        }
     end
+    ui.page(lines)
 end)
 
 add("programs", "List all Alpine programs", function()
-    ui.print(C.accent, "Alpine programs:")
+    local lines = {
+        { { text = "Alpine programs:", color = C.accent } },
+    }
     for _, p in ipairs(programs) do
-        ui.write(C.warn, string.format("  %-10s", p.name))
-        if isInstalled(p) then ui.write(C.good, "[installed] ") else ui.write(C.dim, "[not installed] ") end
-        print()
-        ui.print(C.dim, "             " .. p.description)
+        local installed = isInstalled(p)
+        local status = installed and "[installed] " or "[not installed] "
+        local statusColor = installed and C.good or C.dim
+        lines[#lines + 1] = {
+            { text = string.format("  %-10s", p.name), color = C.warn },
+            { text = status, color = statusColor },
+        }
+        lines[#lines + 1] = {
+            { text = "             " .. p.description, color = C.dim },
+        }
     end
+    ui.page(lines)
 end)
 
 add("install", "install <program> - download a program", function(args)
@@ -113,10 +127,15 @@ add("chat","chat <chatroom> <username> - Join a chatroom", function(args)
 end)
 
 add("files","Lists files on this computer",function()
-    local files = fs.list("/alpine/files")
-    for _,name in ipairs(files) do
-        ui.print(C.accent,"- " .. name)
+    local files = fs.exists("/alpine/files") and fs.list("/alpine/files") or {}
+    local lines = {}
+    for _, name in ipairs(files) do
+        lines[#lines + 1] = { { text = "- " .. name, color = C.accent } }
     end
+    if #lines == 0 then
+        lines[1] = { { text = "No files found.", color = C.dim } }
+    end
+    ui.page(lines)
 end)
 
 add("edit","edit <filename> - Edit a file on your computer",function(args)
@@ -130,7 +149,13 @@ end)
 
 add("add","add <filename> - Create new file on your computer",function(args)
     if #args ~= 1 then return ui.print(C.bad,"Usage: add <filename>") end
-    local f = fs.open("/alpine/files/" .. args[1])
+    if args[1]:find("[/\\]") or args[1] == "." or args[1] == ".." then
+        return ui.print(C.bad, "Use a filename without a directory path.")
+    end
+    local path = "/alpine/files/" .. args[1]
+    if fs.exists(path) then return ui.print(C.bad, "File already exists.") end
+    local f = fs.open(path, "w")
+    if not f then return ui.print(C.bad, "Could not create file.") end
     f.write("-- Press CTRL to open menu --")
     f.close()
     ui.print(C.good,"Created file " .. args[1])
@@ -138,7 +163,14 @@ end)
 
 add("rm","rm <filename> - Delete a file from your computer",function(args)
     if #args ~= 1 then return ui.print(C.bad,"Usage: rm <filename>") end
-    shell.run("rm","alpine/files/" .. args[1])
+    if args[1]:find("[/\\]") or args[1] == "." or args[1] == ".." then
+        return ui.print(C.bad, "Use a filename without a directory path.")
+    end
+    local path = "/alpine/files/" .. args[1]
+    if not fs.exists(path) or fs.isDir(path) then
+        return ui.print(C.bad, "File doesn't exist")
+    end
+    fs.delete(path)
     ui.print(C.good,"Deleted file " .. args[1])
 end)
 

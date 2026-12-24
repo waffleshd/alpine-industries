@@ -19,7 +19,7 @@ shell.run("mkdir","alpine/programs")
 print("Created /alpine/programs/")
 shell.run("mkdir","/alpine/data")
 print("Created /alpine/data/")
-shell.run("mkdor","/alpine/files")
+shell.run("mkdir","/alpine/files")
 print("Created /alpine/files/")
 
 local f = fs.open("/alpine/data/master","w")
@@ -58,7 +58,7 @@ install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/head
 install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/config.lua","alpine/config.lua")
 install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/cli.lua","alpine/cli.lua")
 install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/transmissions.lua","alpine/transmissions.lua")
-install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/ship.lua","alpine/programs/ship.lua")
+install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/ship.lua","alpine/programs/ship.lua")
 if os.getComputerID() == masterID then
     if not install("https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/masterPrograms.lua","alpine/masterPrograms.lua") then
         error("couldn't install the master program catalog")
