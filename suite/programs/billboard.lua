@@ -12,7 +12,6 @@ if not fs.exists(path) then
 
 
 while safe do
-    sleep(10)
     local f = fs.open(path,"r")
     if not f then
         print("Error opening file")
@@ -28,5 +27,6 @@ while safe do
     print(content)
     term.redirect(old)
 
+    sleep(10)
     ::continue::
 end
