@@ -5,7 +5,7 @@ if #arg ~= 1 then
     safe = false
 end
 local path = "/alpine/files/" .. arg[1]
-if not file.exists(path) then
+if not fs.exists(path) then
     print("File doesn't exist")
     safe = false
     end
