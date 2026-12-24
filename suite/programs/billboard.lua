@@ -12,6 +12,7 @@ if not fs.exists(path) then
 
 
 while safe do
+    sleep(10)
     local f = fs.open(path,"r")
     if not f then
         print("Error opening file")
@@ -23,8 +24,9 @@ while safe do
     
     mon.clear()
     mon.setCursorPos(1,1)
-    term.redirect(mon)
+    local old = term.redirect(mon)
     print(content)
+    term.redirect(old)
 
     ::continue::
 end
