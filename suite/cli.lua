@@ -106,8 +106,8 @@ add("master", "Open the master computer manager", function()
 end)
 
 add("chat","chat <chatroom> <username> - Join a chatroom", function(args)
-    local id = multishell.launch({},"/rom/programs/fun/advanced/chat.lua","join",args[1],args[2])
-    multishell.setTitle(id,"Network")
+    local id = multishell.launch({},"/rom/programs/rednet/chat.lua","join",args[1],args[2])
+    multishell.setTitle(id,args[2])
 end)
 
 add("about", "About Alpine Industries", function()
