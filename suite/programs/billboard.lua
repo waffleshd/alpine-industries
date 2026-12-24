@@ -1,8 +1,9 @@
+local args = {...}
 local safe = true
 local mon = peripheral.find("monitor")
 if #args ~= 1 then
     print("Usage: billboard <filename>")
-    safe = false
+    return
 end
 local path = "/alpine/files/" .. args[1]
 if not fs.exists(path) then

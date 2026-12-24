@@ -1,3 +1,4 @@
+local args = {...}
 local DEBUG = false
 
 if #args == 3 then
@@ -33,7 +34,7 @@ local target = {
     y = args[2],
     z = args[3]
 }
-print(args[0],args[1],args[2],args[3])
+print(args[1],args[2],args[3])
 
 -- 15 is highest, 0 is lowest
 local throttle = 0
