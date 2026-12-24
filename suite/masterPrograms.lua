@@ -25,4 +25,10 @@ return {
         path        = "/alpine/programs/calibrate.lua",
         url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/calibrate.lua",
     },
+    {
+        name        = "billboard",
+        description = "Display file contents on your billboard",
+        path        = "/alpine/programs/billboard.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/billboard.lua"
+    }
 }
