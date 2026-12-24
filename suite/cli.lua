@@ -101,8 +101,9 @@ add("run", "run <program> [args] - launch a program", function(args)
     if not isInstalled(p) then
         return ui.print(C.warn, p.name .. " isn't installed. Try: install " .. p.name)
     end
-    local ok = shell.run(p.path, table.unpack(args, 2))
-    if not ok then ui.print(C.bad, p.name .. " exited with an error.") end
+    local id = multishell.launch({}, p.path, table.unpack(args, 2))
+    multishell.setTitle(id, p.name)
+    multishell.setFocus(id)
 end)
 
 add("master", "Open the master computer manager", function()
