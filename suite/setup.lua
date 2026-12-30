@@ -3,6 +3,34 @@
 local masterID = tonumber(arg[1])
 if not masterID then error("Usage: setup <master-computer-id>") end
 
+local function prompt(label)
+    write(label)
+    return (read() or ""):match("^%s*(.-)%s*$")
+end
+
+local function promptChoice(label, choices, default)
+    while true do
+        local value = prompt(label .. " [" .. table.concat(choices, "/") .. "] (" .. default .. "): ")
+        if value == "" then value = default end
+        value = value:lower()
+        for _, choice in ipairs(choices) do
+            if value == choice then return value end
+        end
+        print("Please enter one of: " .. table.concat(choices, ", "))
+    end
+end
+
+print("Enter details for this computer. Optional fields can be left blank.")
+local computerDetails = {
+    id = os.getComputerID(),
+    name = prompt("Computer name: "),
+    owner = prompt("Owner: "),
+    type = promptChoice("Type", { "computer", "turtle" }, "computer"),
+    mobility = promptChoice("Mobility", { "moving", "stationary" }, "stationary"),
+    purpose = prompt("Purpose: "),
+    locationLabel = prompt("Location label: "),
+}
+
 local default_programs = {
     {
         name        = "ship",
@@ -25,8 +53,12 @@ print("Created /alpine/files/")
 local f = fs.open("/alpine/data/master","w")
 f.write(tostring(masterID))
 f.close()
+f = fs.open("/alpine/data/computer.txt","w")
+if not f then error("couldn't create computer details file") end
+f.write(textutils.serialise(computerDetails))
+f.close()
 if not fs.exists("/alpine/data/prgrms.txt") then
-    local f = fs.open("/alpine/data/prgrms.txt","w")
+    f = fs.open("/alpine/data/prgrms.txt","w")
     f.write(textutils.serialise(default_programs))
     f.close()
 end

@@ -92,6 +92,22 @@ local function printComputerInfo(info)
     end
 
     print("Computer ID: " .. tostring(info.id))
+    if type(info.details) == "table" then
+        if info.details.name ~= "" then
+            print("Name: " .. tostring(info.details.name))
+        end
+        print("Owner: " .. tostring(info.details.owner))
+        print("Type: " .. tostring(info.details.type))
+        print("Mobility: " .. tostring(info.details.mobility))
+        if info.details.purpose ~= "" then
+            print("Purpose: " .. tostring(info.details.purpose))
+        end
+        if info.details.locationLabel ~= "" then
+            print("Location label: " .. tostring(info.details.locationLabel))
+        end
+    else
+        print("Device details: unavailable (run setup to add them)")
+    end
     if type(info.location) == "table" then
         print(string.format(
             "Location: x=%s y=%s z=%s",
@@ -167,7 +183,7 @@ local function printHelp()
     print("  computers                 List computers with recent heartbeats")
     print("  programs                  List programs available to add")
     print("  pupdate                   Update list of programs")
-    print("  info <id>                 Get a computer's ID, location, and programs")
+    print("  info <id>                 Get a computer's details, location, and programs")
     print("  list <id>                 List programs on a computer")
     print("  add <id> <program>        Add a catalog program to a computer")
     print("  remove <id> <program>     Remove a program from a computer's list")

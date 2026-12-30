@@ -9,6 +9,7 @@ if not masterID then error("couldn't find master id") end
 peripheral.find("modem", rednet.open)
 local id = os.getComputerID()
 local registryPath = "/alpine/data/prgrms.txt"
+local computerDetailsPath = "/alpine/data/computer.txt"
 
 local function parseMessage(message)
     if type(message) == "string" then
@@ -27,6 +28,26 @@ local function readPrograms()
     file.close()
 
     if type(data) ~= "table" then return nil, "invalid program registry" end
+    return data
+end
+
+local function readComputerDetails()
+    if not fs.exists(computerDetailsPath) then return nil end
+
+    local file = fs.open(computerDetailsPath, "r")
+    if not file then return nil, "couldn't open computer details for reading" end
+    local data = textutils.unserialise(file.readAll())
+    file.close()
+
+    if type(data) ~= "table"
+        or type(data.name) ~= "string"
+        or type(data.owner) ~= "string"
+        or (data.type ~= "computer" and data.type ~= "turtle")
+        or (data.mobility ~= "moving" and data.mobility ~= "stationary")
+        or type(data.purpose) ~= "string"
+        or type(data.locationLabel) ~= "string" then
+        return nil, "invalid computer details"
+    end
     return data
 end
 
@@ -132,11 +153,18 @@ local function handleCommand(command)
         if not data then
             sendResponse(command, false, err)
         else
-            sendResponse(command, true, "Computer info", {
+            local details, detailsError = readComputerDetails()
+            if detailsError then
+                sendResponse(command, false, detailsError)
+                return
+            end
+            local info = {
                 id = id,
                 programs = data,
                 location = location(),
-            })
+                details = details,
+            }
+            sendResponse(command, true, "Computer info", info)
         end
     elseif command.cmd == "Add Program" then
         local ok, message = addProgram(command.arg)
