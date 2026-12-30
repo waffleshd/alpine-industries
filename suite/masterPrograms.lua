@@ -30,5 +30,11 @@ return {
         description = "Display file contents on your billboard",
         path        = "/alpine/programs/billboard.lua",
         url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/billboard.lua"
+    },
+    {
+        name        = "dig",
+        description = "Excavation script for turtles",
+        path        = "/alpine/programs/dig.lua",
+        url         = "https://raw.githubusercontent.com/waffleshd/alpine-industries/refs/heads/main/suite/programs/dig.lua"
     }
 }
